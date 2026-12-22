@@ -1,0 +1,85 @@
+
+/* NELAX - SECTION 06 - STONE WORLD */
+
+[data-section-id="stones"] {
+    background: #080b12;
+}
+
+[data-section-id="stones"] .nelax-content {
+    display: block;
+    direction: ltr;
+}
+
+.nelax-stones {
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.stones-stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(
+        #090c19, #17162e 65%, #25203c
+    );
+    user-select: none;
+}
+
+.stones-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+}
+
+.stones-canvas:active {
+    cursor: grabbing;
+}
+
+.stones-hud {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.stones-hud h2 {
+    margin: 0;
+    font-size: clamp(20px, 4vw, 38px);
+    letter-spacing: 4px;
+    color: #e7d5ff;
+    text-shadow: 0 0 18px #b36aff;
+}
+
+.stones-count {
+    font-size: 14px;
+    color: #c5b9de;
+}
+
+.stones-reset {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    padding: 10px 18px;
+    border: 1px solid #b36aff;
+    border-radius: 10px;
+    background: #211831;
+    color: white;
+    cursor: pointer;
+}
+
+.stones-reset:hover {
+    background: #39264f;
+}
