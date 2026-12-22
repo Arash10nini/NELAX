@@ -1,0 +1,234 @@
+
+/* ========================================
+   SECTION 01 - FLOATING NEON CUBE
+======================================== */
+
+[data-section-id="cube"] {
+    --cube-size: clamp(110px, 32vw, 200px);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #14213b 0%,
+            #0b1020 35%,
+            #080b12 75%
+        );
+}
+
+[data-section-id="cube"] .nelax-content {
+    flex-direction: column;
+    perspective: 900px;
+}
+
+/* فضای سه‌بعدی */
+
+.cube-scene {
+    position: relative;
+
+    width: var(--cube-size);
+    height: var(--cube-size);
+
+    perspective: 900px;
+
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
+/* معلق بودن مکعب */
+
+.cube-float {
+    position: absolute;
+    inset: 0;
+
+    transform-style: preserve-3d;
+
+    animation: nelaxCubeFloat 4s ease-in-out infinite;
+}
+
+/* خود مکعب */
+
+.cube-object {
+    position: absolute;
+    inset: 0;
+
+    transform-style: preserve-3d;
+
+    will-change: transform;
+}
+
+/* وجه‌های مکعب */
+
+.cube-face {
+    position: absolute;
+    inset: 0;
+
+    border: 2px solid #60caff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(40, 145, 255, 0.32),
+            rgba(105, 40, 210, 0.16)
+        );
+
+    box-shadow:
+        inset 0 0 18px rgba(54, 186, 255, 0.35),
+        0 0 12px rgba(54, 186, 255, 0.55);
+
+    backface-visibility: visible;
+}
+
+/* خطوط داخلی هر وجه */
+
+.cube-face::before {
+    content: "";
+
+    position: absolute;
+    inset: 12%;
+
+    border: 1px solid rgba(150, 220, 255, 0.35);
+
+    box-shadow:
+        inset 0 0 12px rgba(54, 186, 255, 0.2);
+}
+
+/* شش وجه مکعب */
+
+.cube-front {
+    transform: translateZ(calc(var(--cube-size) / 2));
+}
+
+.cube-back {
+    transform: rotateY(180deg)
+               translateZ(calc(var(--cube-size) / 2));
+}
+
+.cube-right {
+    transform: rotateY(90deg)
+               translateZ(calc(var(--cube-size) / 2));
+}
+
+.cube-left {
+    transform: rotateY(-90deg)
+               translateZ(calc(var(--cube-size) / 2));
+}
+
+.cube-top {
+    transform: rotateX(90deg)
+               translateZ(calc(var(--cube-size) / 2));
+}
+
+.cube-bottom {
+    transform: rotateX(-90deg)
+               translateZ(calc(var(--cube-size) / 2));
+}
+
+/* سایه نورانی زیر مکعب */
+
+.cube-shadow {
+    position: absolute;
+
+    width: calc(var(--cube-size) * 1.35);
+    height: 25px;
+
+    top: calc(50% + var(--cube-size) * 0.85);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse,
+        rgba(66, 143, 255, 0.55),
+        rgba(113, 60, 255, 0.2) 45%,
+        transparent 75%
+    );
+
+    filter: blur(8px);
+
+    animation: nelaxShadowPulse 4s ease-in-out infinite;
+}
+
+/* نور محیط */
+
+.cube-aura {
+    position: absolute;
+
+    width: calc(var(--cube-size) * 2.4);
+    height: calc(var(--cube-size) * 2.4);
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(70, 100, 255, 0.18),
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+/* حرکت معلق */
+
+@keyframes nelaxCubeFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* تغییر سایه */
+
+@keyframes nelaxShadowPulse {
+
+    0%, 100% {
+        opacity: 1;
+        scale: 1;
+    }
+
+    50% {
+        opacity: 0.55;
+        scale: 0.8;
+    }
+}
+
+/* کاهش حرکت برای کاربران حساس */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cube-float,
+    .cube-shadow {
+        animation: none;
+    }
+}
+/* ===== NELAX Cube Logo ===== */
+
+.cube-front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cube-logo {
+    font-family: Arial, sans-serif;
+    font-size: calc(var(--cube-size) * 0.19);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #36baff,
+        0 0 24px #36baff,
+        0 0 40px #a66cff;
+
+    user-select: none;
+    pointer-events: none;
+}
